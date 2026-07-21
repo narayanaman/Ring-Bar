@@ -1,0 +1,516 @@
+/*=========================
+    Google Font
+=========================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Mona Sans",sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    background:hsl(207,20%,12%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+
+/* Remove default link style */
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+a:visited{
+    color: inherit;
+}
+
+a:hover{
+    text-decoration: none;
+    color: inherit;
+}
+
+a:active{
+    color: inherit;
+}
+
+a:focus{
+    outline: none;
+}
+/*=========================
+        Main
+=========================*/
+
+main{
+
+    --radius:130px;
+    --size:320px;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+/*=========================
+      Selector
+=========================*/
+
+.selector{
+
+    position:relative;
+
+    width:var(--size);
+    height:var(--size);
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:hsl(210 18% 16%);
+
+    box-shadow:
+
+    inset 8px 8px 18px rgba(255,255,255,.03),
+    inset -8px -8px 18px rgba(0,0,0,.65),
+    0 25px 40px rgba(0,0,0,.45);
+
+    transition:.5s;
+
+}
+
+/* Outer Glow */
+
+.selector::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.03);
+
+}
+
+/*=========================
+       Knob
+=========================*/
+
+.knob{
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:hsl(210 18% 18%);
+
+    z-index:20;
+
+    cursor:pointer;
+
+    transition:.5s;
+
+    box-shadow:
+
+    inset 6px 6px 12px rgba(255,255,255,.04),
+    inset -6px -6px 12px rgba(0,0,0,.6),
+    0 0 20px rgba(0,0,0,.4);
+
+}
+
+/* Indicator */
+
+.knob::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:18px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:5px;
+    height:18px;
+
+    border-radius:10px;
+
+    background:#a855f7;
+
+    box-shadow:
+
+    0 0 10px #a855f7,
+    0 0 25px #a855f7;
+
+}
+
+/*=========================
+        UL
+=========================*/
+
+.selector ul{
+
+    list-style:none;
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+}
+
+/*=========================
+        LI
+=========================*/
+
+.selector li{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:42px;
+    height:42px;
+
+    margin:-21px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    transition:.45s;
+
+}
+
+/* Hide Radio */
+
+.selector input{
+
+    display:none;
+
+}
+
+.selector span{
+
+    color:#bfbfbf;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+
+
+/*=========================
+      Menu Positions
+=========================*/
+
+.selector li:nth-child(1){
+    transform: rotate(0deg) translateY(-125px);
+}
+
+.selector li:nth-child(2){
+    transform: rotate(60deg) translateY(-125px);
+}
+
+.selector li:nth-child(3){
+    transform: rotate(120deg) translateY(-125px);
+}
+
+.selector li:nth-child(4){
+    transform: rotate(180deg) translateY(-125px);
+}
+
+.selector li:nth-child(5){
+    transform: rotate(240deg) translateY(-125px);
+}
+
+.selector li:nth-child(6){
+    transform: rotate(300deg) translateY(-125px);
+}
+
+/*=========================
+        Icon
+=========================*/
+
+.selector li span{
+
+    width:55px;
+    height:55px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:#1b2028;
+
+    color:#fff;
+
+    font-size:20px;
+
+    transition:.4s ease;
+
+    box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,.05),
+    inset -3px -3px 8px rgba(0,0,0,.6);
+
+}
+
+.selector li:hover span{
+
+    color:#a855f7;
+
+    transform:scale(1.15);
+
+    box-shadow:
+    0 0 10px #a855f7,
+    0 0 30px #a855f7,
+    inset 0 0 10px rgba(255,255,255,.05);
+
+}
+
+/*=========================
+      Active Item
+=========================*/
+
+.selector li.active span{
+
+    background:#a855f7;
+
+    color:#fff;
+
+    box-shadow:
+    0 0 20px #a855f7,
+    0 0 45px #a855f7;
+
+}
+
+/*=========================
+      Knob Rotate
+=========================*/
+
+.knob{
+
+    transform:rotate(0deg);
+
+    transition:
+    transform .55s cubic-bezier(.22,.61,.36,1),
+    box-shadow .3s ease;
+
+}
+
+.knob.active{
+
+    box-shadow:
+    0 0 25px rgba(168,85,247,.8);
+
+}
+
+/*=========================
+      Hover Glow
+=========================*/
+
+.selector:hover{
+
+    box-shadow:
+
+    inset 8px 8px 18px rgba(255,255,255,.04),
+
+    inset -8px -8px 18px rgba(0,0,0,.7),
+
+    0 0 40px rgba(168,85,247,.18);
+
+} 
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    overflow:hidden;
+}
+
+/* ==========================================
+    CONTAINER
+========================================== */
+
+.container{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ==========================================
+      MENU
+========================================== */
+
+.menu{
+    position:relative;
+    width:360px;
+    height:360px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ==========================================
+      TOGGLE BUTTON
+========================================== */
+
+.toggle{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#7c3aed;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:100;
+    font-size:34px;
+    transition:.5s ease;
+
+    box-shadow:
+    0 0 20px rgba(124,58,237,.5),
+    0 0 60px rgba(124,58,237,.3);
+}
+
+.toggle:hover{
+
+    transform:scale(1.08);
+
+}
+
+.menu.active .toggle{
+
+    transform:rotate(225deg);
+
+}
+
+/* ==========================================
+      MENU LIST
+========================================== */
+
+.menu ul{
+
+    position:absolute;
+    width:100%;
+    height:100%;
+    list-style:none;
+
+}
+
+/* ==========================================
+      MENU ITEM
+========================================== */
+
+.menu ul li{
+
+    position:absolute;
+    left:50%;
+    top:50%;
+
+    width:60px;
+    height:60px;
+
+    margin:-30px;
+
+    transition:.5s;
+
+    transform-origin:0 0;
+
+}
+
+/* ==========================================
+      MENU LINK
+========================================== */
+
+.menu ul li a{
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    font-size:24px;
+
+    background:#1e293b;
+
+    transition:.35s;
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,.35);
+
+}
+
+.menu ul li a:hover{
+
+    background:#7c3aed;
+
+    transform:scale(1.12);
+
+    box-shadow:
+    0 0 20px #7c3aed,
+    0 0 40px rgba(124,58,237,.4);
+
+}
